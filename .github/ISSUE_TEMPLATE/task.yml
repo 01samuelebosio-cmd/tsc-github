@@ -1,0 +1,34 @@
+name: Task / feature
+description: Describe a change precisely enough that someone else (or an agent) can do it without asking you.
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done, and why does it matter?
+      placeholder: compute_integral should evaluate each sample point once, not twice.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist a reviewer can verify. Be concrete.
+      value: |
+        - [ ] 
+        - [ ] Existing tests still pass
+        - [ ] A new test covers the change
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify
+      description: Commands or steps to check the result.
+      placeholder: uv run pytest tests/test_4_compute_integral.py
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope / constraints
+      description: What must NOT change (public API, numerical results, dependencies...).

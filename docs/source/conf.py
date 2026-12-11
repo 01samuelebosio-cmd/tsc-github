@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.abspath('../../'))
 # -- Project information -----------------------------------------------------
 
 project = 'montecarlo'
-author = 'VKI'
+author = 'Lorenzo Schena, Francisco Torres Herrador, Miguel A. Mendez and the TSC students'
+copyright = '2023-2027, VKI'
 
 # Extract version from the package
 import montecarlo
@@ -26,6 +27,7 @@ extensions = [
     'sphinx.ext.githubpages',
     'sphinx.ext.intersphinx',
     'sphinx.ext.mathjax',
+    'sphinx.ext.napoleon',      # understands NumPy-style docstrings (Parameters, Returns)
     'sphinx.ext.viewcode',
     'sphinx.ext.autosectionlabel',
 ]

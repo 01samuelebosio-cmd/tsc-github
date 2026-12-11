@@ -80,3 +80,9 @@ target/
 
 #Ipython Notebook
 .ipynb_checkpoints
+
+# Environments and build outputs
+.venv/
+docs/_build/
+paper/paper.pdf
+paper/jats/

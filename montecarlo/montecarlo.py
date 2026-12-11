@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import warnings
 from functools import partial
-from itertools import product, tee
 from typing import Callable
 
 import numpy as np

@@ -1,17 +1,18 @@
 Hall of Fame
-==============
+============
 
-Welcome!  
-This page celebrates all contributors to this tutorial.
+This page lists everyone who has contributed to this tutorial through a pull request.
 
-To add yourself:
+To add yourself (the classic open-source contribution):
 
-1. Fork the repository
-2. Clone your fork
-3. Edit this file (``docs/hall_of_fame.rst``)
-4. Add your name under the list below
-5. Commit and push
-6. Open a Pull Request
+1. **Fork** ``lorenzoschena/montecarlo`` on GitHub and clone your fork.
+2. Create a branch: ``git switch -c hall-of-fame/<your-name>``.
+3. Add your name under the current year below.
+4. Commit, push the branch to your fork, and open a **pull request** to the original repository.
+5. Wait for the checks to turn green and for a review. Once it is merged, your name appears on the website.
+
+TSC 2026/2027
+~~~~~~~~~~~~~
 
 TSC 2025/2026
 ~~~~~~~~~~~~~
@@ -22,4 +23,3 @@ TSC 2025/2026
 - Ricardo Rodrigues
 - Marek Belda
 - Davide Reviglio
-

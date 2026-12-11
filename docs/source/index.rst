@@ -1,8 +1,9 @@
 MonteCarlo Integral VKI — Documentation
 =======================================
 
-Welcome to the MonteCarlo Integral VKI project!  
-This documentation will guide you through installation, theory, usage, API reference, 
+Welcome to the MonteCarlo Integral VKI project!
+This small package is the test bench of the *Tools for Scientific Computing* lecture
+on GitHub and reproducible research code. This documentation will guide you through installation, theory, usage, API reference, 
 and troubleshooting, as well as acknowledge contributors.
 
 ----
@@ -14,6 +15,7 @@ and troubleshooting, as well as acknowledge contributors.
    installation
    usage
    theory
+   reproducibility
 
 .. toctree::
    :maxdepth: 2
@@ -24,6 +26,7 @@ and troubleshooting, as well as acknowledge contributors.
 
 .. toctree::
    :maxdepth: 1
-   :caption: Students Contributions
+   :caption: TSC lecture
 
+   tutorial
    hall_of_fame

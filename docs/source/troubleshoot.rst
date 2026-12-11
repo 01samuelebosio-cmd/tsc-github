@@ -16,4 +16,4 @@ Then, we define the main part of the script and add the following lines:
     if __name__ == '__main__':
         freeze_support()
 
-The rest of the code can continue as normal below as in :ref:`Usage`.
+The rest of the code can continue as normal below as in :doc:`usage`.

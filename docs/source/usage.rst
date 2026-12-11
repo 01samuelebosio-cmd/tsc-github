@@ -34,7 +34,7 @@ Once the integrator object is created, we can link the functions for the surface
 
 .. code-block:: python
 
-    integrator.g = g_rectangle
+    integrator.g = g_circle
     integrator.f = f
 
 Now, we can generate the random MonteCarlo points:
