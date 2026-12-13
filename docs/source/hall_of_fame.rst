@@ -1,15 +1,9 @@
 Hall of Fame
 ============
 
-This page lists everyone who has contributed to this tutorial through a pull request.
-
-To add yourself (the classic open-source contribution):
-
-1. **Fork** ``lorenzoschena/tsc-github`` as ``tsc-github-fork`` on GitHub and clone your fork.
-2. Create a branch: ``git switch -c hall-of-fame/<your-name>``.
-3. Add your name under the current year below.
-4. Commit, push the branch to your fork, and open a **pull request** to the original repository.
-5. Wait for the checks to turn green and for a review. Once it is merged, your name appears on the website.
+This page lists students who have contributed through a pull request.
+Follow the :ref:`Hall of Fame steps <hall-of-fame-pr>` in the cheat sheet to add
+your name under the current year.
 
 TSC 2026/2027
 ~~~~~~~~~~~~~

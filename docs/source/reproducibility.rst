@@ -10,23 +10,21 @@ you can copy into your own research code.
    :widths: 30 70
 
    * - File
-     - What it guarantees
+     - What it records or runs
    * - ``pyproject.toml``
      - The package name, its version source (git tags) and its *direct* dependencies.
    * - ``uv.lock``
-     - The exact version of *every* dependency, so ``uv sync`` rebuilds the same environment.
+     - Resolved dependency versions for supported Python versions and platforms. Use ``uv sync --locked``.
    * - ``tests/``
      - Known answers (the area of a rectangle is 2) that must keep holding after every change.
    * - ``.github/workflows/ci.yml``
      - Runs the tests on a clean machine, on Linux and Windows, for every pull request.
    * - ``.github/workflows/docs.yml``
      - Rebuilds this website from the docstrings whenever ``main`` changes.
-   * - ``.github/workflows/release.yml``
-     - Turns a git tag into a versioned package on TestPyPI, without stored passwords.
    * - ``CITATION.cff``
      - Tells people (and GitHub's "Cite this repository" button) how to cite the code.
    * - ``paper/``
-     - A short JOSS-style paper, compiled to PDF by ``paper.yml``.
+     - The LaTeX draft and bibliography. The ``paper.yml`` workflow builds the PDF on each push to ``main``.
 
 Randomness
 ----------

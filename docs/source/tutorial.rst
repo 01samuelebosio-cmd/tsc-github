@@ -1,179 +1,102 @@
-Tutorial: a reproducible research repository
-============================================
+GitHub lecture cheat sheet
+==========================
 
-These are the hands-on exercises of the TSC lecture on GitHub. They all use this
-repository as a test bench: the Monte Carlo integrator is small on purpose, so we can
-focus on the *workflow* around the code.
+The course repository is `lorenzoschena/tsc-github <https://github.com/lorenzoschena/tsc-github>`_.
+Bring a GitHub account, Git, and `uv <https://docs.astral.sh/uv/getting-started/installation/>`_.
+Set your Git author name and email and authenticate with GitHub before pushing.
 
-In class you will set up a repository with a locked environment, tests that run on
-every pull request, and a documentation website. Exercises 6 and 7 take you through
-a paper draft and a release to TestPyPI after class.
-You will practise **issue → branch → pull request → checks → review → merge**.
-Keep that loop in mind: in the next lecture, the author of the pull request will be an AI agent.
+Environment
+-----------
 
-Before the lecture
-------------------
+- ``pyproject.toml`` lists direct dependencies and allowed versions.
+- ``uv.lock`` records resolved versions for supported Python versions and platforms.
+- ``uv sync --locked`` sets up the project's ``.venv``. ``uv run`` runs commands in it.
+  With ``venv`` and ``pip install -e .``, pip resolves dependency versions from the ranges.
 
-- A GitHub account, and `git <https://git-scm.com>`_ installed (``git --version``).
-- `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ installed (``uv --version``).
-  We used it in TSC 5–6 already.
-- Tell git who you are, once per computer:
+Documentation
+-------------
 
-  .. code-block:: bash
+Read the docstring for ``generate_points`` in ``montecarlo/montecarlo.py``.
+The NumPy-style ``Parameters`` section explains ``n``. Sphinx extracts it into
+the :doc:`class_reference`. Guides and examples are written in ``docs/source/*.rst``.
 
-      git config --global user.name  "Your Name"
-      git config --global user.email "you@example.com"
+Run the Sphinx build from the cloned repository to preview the site locally.
 
-- Log in so that ``git push`` works: either install the `GitHub CLI <https://cli.github.com>`_
-  and run ``gh auth login``, or set up an SSH key.
+.. code-block:: bash
 
-Exercise 1 — Your own copy (10 min)
------------------------------------
+   uv run --locked sphinx-build -W -b html docs/source docs/_build/html
 
-1. On the course repository page, click **Use this template → Create a new repository**.
-   Make it public and call it ``tsc-github``. (A template gives you a fresh copy with all the workflows,
-   but without the history. A *fork*, which we use in exercise 8, stays linked to the original.)
-2. Clone it and build the environment:
+Open ``docs/_build/html/index.html``. The ``-W`` flag treats warnings as errors.
+On GitHub, ``docs.yml`` checks the HTML build on pull requests and publishes it
+to GitHub Pages after a push to ``main``. The course repository uses
+**Settings → Pages → GitHub Actions** as its publishing source.
 
-   .. code-block:: bash
+Clone and open an issue
+-----------------------
 
-       git clone https://github.com/<you>/tsc-github.git
-       cd tsc-github
-       uv sync --locked
-       uv run pytest
+.. code-block:: bash
 
-3. In **Settings → Pages**, set *Source* to **GitHub Actions**.
-4. In **Actions → Docs**, select **Run workflow** on ``main``.
-   Once the run succeeds, open ``https://<you>.github.io/tsc-github/``.
+   git clone https://github.com/lorenzoschena/tsc-github.git
+   cd tsc-github
+   uv sync --locked
+   git status
 
-You have a repository, a tested local environment and a website.
+Open ``montecarlo/montecarlo.py`` and try the documentation preview.
+Check the `course issues <https://github.com/lorenzoschena/tsc-github/issues>`_
+before reporting a small problem. Name the method, describe what you observed,
+and say what you expected and how someone could verify it.
 
-Exercise 2 — Make it reproducible (15 min)
-------------------------------------------
+For example, the constructor checks ``if seed:``, so it skips ``seed=0``.
+Two fresh runs with the same seed, including zero, should draw the same points.
 
-1. Open ``pyproject.toml`` and ``uv.lock``. What is the difference between them?
-2. Create a branch and add a dependency:
+.. _hall-of-fame-pr:
 
-   .. code-block:: bash
+Pull request for the Hall of Fame
+---------------------------------
 
-       git switch -c add-scipy
-       uv add scipy
-       git diff --stat          # both pyproject.toml and uv.lock changed
+Once we've looked at the issues, use the same local clone for a small docs change.
 
-3. Write ``examples/reproduce.py``. With a fixed seed, it should compute the area of the
-   unit circle with 10 000 points and print it. Run it twice with ``uv run python examples/reproduce.py``.
-   Do you get the same number both times? What about without the seed?
-4. Commit ``pyproject.toml``, ``uv.lock`` and the script together, with a message that says *why*:
+1. Click **Fork** on the course repository. Add your fork as a second remote and
+   create a branch. Replace ``<you>`` with your GitHub username. Use the actual
+   URL if your fork has a different name.
 
    .. code-block:: bash
 
-       git add pyproject.toml uv.lock examples/reproduce.py
-       git commit -m "Add reproducible circle-area example (seed 8)"
+      git remote add fork https://github.com/<you>/tsc-github.git
+      git switch -c hall-of-fame/<you>
 
-
-Exercise 3 — Your first pull request (15 min)
----------------------------------------------
-
-1. Push the branch: ``git push -u origin add-scipy``.
-2. On GitHub, open a **pull request** into ``main``. Fill in the template.
-3. Watch the checks. *CI* runs the tests on Linux and Windows, and *Docs* builds the website.
-4. Look at the **Files changed** tab. This is the diff a reviewer reads.
-5. Merge it. Back on your machine:
+2. Add your name under TSC 2026/2027 in ``docs/source/hall_of_fame.rst``.
+   Preview it locally, check the diff, and push your branch to the fork.
 
    .. code-block:: bash
 
-       git switch main
-       git pull
+      git diff
+      git add docs/source/hall_of_fame.rst
+      git commit -m "Add my name to the Hall of Fame"
+      git push -u fork hall-of-fame/<you>
 
-6. Ask your neighbour to clone your repository, run ``uv sync --locked``, and
-   run ``uv run python examples/reproduce.py``. Use the same Python version and
-   compare the numbers.
+3. On GitHub, open a pull request. Select your fork and branch as the source
+   and ``lorenzoschena/tsc-github:main`` as the base. Use **compare across forks**
+   if GitHub does not offer the branch automatically. Leave the Monte Carlo issue
+   open for a future fix.
+4. Check **Files changed** and **Checks**. After review, merge, and deployment,
+   your name appears in the :doc:`hall_of_fame`.
 
-Exercise 4 — Issues as specifications, reviews as quality control (25 min, in pairs)
-------------------------------------------------------------------------------------
+Automation
+----------
 
-The integrator has some known problems. Pick one:
+- **Paper.** A push to ``main`` runs ``paper.yml``. It compiles
+  ``paper/paper.tex`` with its BibTeX references and uploads the PDF. In
+  **Actions → Paper draft**, open a successful run and download **paper**
+  from the artifacts. To build it locally with LaTeX installed, run
+  ``latexmk -pdf -cd -outdir=build paper/paper.tex``.
+- **Tests.** Run ``uv run --locked pytest`` locally. The rectangle test
+  checks that the estimated area is within 0.2 of 2. ``ci.yml`` runs tests
+  on Linux and Windows on pull requests and pushes to ``main``.
 
-a. ``compute_integral`` evaluates every sample point **twice** (and creates two process pools).
-b. ``seed=0`` is silently ignored, because of ``if seed:``.
-c. ``_get_nproc`` is not implemented, and the pool always uses 8 processes.
-d. The process pool is never closed.
+AI collaboration
+----------------
 
-1. Add your partner as a collaborator (**Settings → Collaborators**).
-2. **Partner A** opens an issue on **B**'s repository using the *Task* template.
-   The goal, the acceptance criteria and how to verify must be precise enough that
-   B can do the work *without asking a single question*.
-3. **B** creates a branch, fixes the problem, adds a test, and opens a pull request whose
-   description says ``Closes #<issue number>``.
-4. **A** reviews it in **Files changed**. Leave at least one inline comment and one
-   *suggested change* (the ± button). Then choose *Request changes* or *Approve*.
-5. B addresses the review, and A approves and merges. The issue closes automatically.
-6. Swap roles.
-
-Discuss together: was the issue clear enough? What did the reviewer actually check?
-
-Exercise 5 — Protect ``main`` (10 min)
---------------------------------------
-
-1. **Settings → Rules → Rulesets → New branch ruleset**. Target the default branch,
-   set enforcement to **Active**, leave the bypass list empty, and enable:
-
-   - *Require a pull request before merging*, with 1 required approval
-   - *Require status checks to pass*, adding the *CI* test jobs
-   - *Block force pushes*
-
-2. Update your local ``main`` and branch from it. Break a test on purpose (for example,
-   change the expected area to 3) and commit. Run ``git push origin HEAD:main``.
-   The ruleset should reject the push.
-3. Push the branch normally and open a pull request. Check that the failing test blocks
-   the merge, then close the pull request.
-
-From now on, nothing reaches ``main`` unless the tests pass and a person approved it.
-
-Exercise 6 — Write the paper on a branch (take-home, 10 min)
-------------------------------------------------------------
-
-1. Update ``main``, then run ``git switch -c paper``. Edit ``paper/paper.md``: add yourself as an author and
-   write one sentence in the *Statement of need*. Add a reference to ``paper/paper.bib`` and cite it.
-2. Push the branch and open a **draft** pull request.
-3. When the *Paper draft* workflow finishes, download the PDF from the run's **Artifacts**.
-
-Your co-authors can now review the text line by line, exactly like code.
-This is how papers are submitted to the `Journal of Open Source Software <https://joss.theoj.org>`_.
-
-Exercise 7 — Release to TestPyPI (take-home, 15 min)
-----------------------------------------------------
-
-1. Package names are global, so in ``pyproject.toml`` rename the project to
-   ``tsc-montecarlo-<your-github-user>``. Use that name in the ``version(...)`` call in
-   ``montecarlo/__init__.py``, then run ``uv lock`` to update ``uv.lock``.
-   Commit all three files and merge them through a pull request.
-2. On `test.pypi.org <https://test.pypi.org>`_: **Account settings → Publishing → Add a pending publisher**.
-   Use your GitHub user and repository, workflow ``release.yml``, environment ``testpypi``.
-3. Tag and push. The version number is read from the tag:
-
-   .. code-block:: bash
-
-       git switch main && git pull
-       git tag v0.1.0
-       git push origin v0.1.0
-
-4. Watch the *Release* workflow. Then install your package into a fresh environment:
-
-   .. code-block:: bash
-
-       uv venv .venv-testpypi
-       uv pip install --python .venv-testpypi numpy matplotlib
-       uv pip install --python .venv-testpypi --no-deps \
-           --index-url https://test.pypi.org/simple/ tsc-montecarlo-<your-github-user>
-
-No password or token was involved. TestPyPI trusts this specific workflow in this
-specific repository (*Trusted Publishing*).
-
-Exercise 8 — Contribute upstream: the Hall of Fame (10 min)
-------------------------------------------------------------
-
-In class, **fork** the course repository. Name the fork ``tsc-github-fork`` so your
-template copy and fork can coexist. Add your name under TSC 2026/2027 in the
-:doc:`hall_of_fame` with a pull request to upstream ``main``. The checks will run,
-we will review it, and after the merge your name appears on the course website.
+Give the agent a clear issue and a way to verify its work. ``AGENTS.md``
+records the project's commands and conventions. Review the diff and the
+numerical assumptions yourself before merging.

@@ -1,32 +1,24 @@
-MonteCarlo Integral VKI — Documentation
-=======================================
+GitHub for reproducible research
+================================
 
-Welcome to the MonteCarlo Integral VKI project!
-This small package is the test bench of the *Tools for Scientific Computing* lecture
-on GitHub and reproducible research code. This documentation will guide you through installation, theory, usage, API reference, 
-and troubleshooting, as well as acknowledge contributors.
-
-----
+Course materials for Tools for Scientific Computing (TSC 7–8) at the
+von Karman Institute for Fluid Dynamics. We use a small Monte Carlo integrator
+to practise environments, documentation, issues, pull requests, and automation.
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Getting Started
+   :maxdepth: 1
+   :caption: In class
+
+   tutorial
+   hall_of_fame
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Monte Carlo reference
 
    installation
    usage
    theory
    reproducibility
-
-.. toctree::
-   :maxdepth: 2
-   :caption: API Reference
-
    class_reference
-   troubleshoot 
-
-.. toctree::
-   :maxdepth: 1
-   :caption: TSC lecture
-
-   tutorial
-   hall_of_fame
+   troubleshoot
