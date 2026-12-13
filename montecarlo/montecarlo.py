@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import warnings
 from functools import partial
-from itertools import product, tee
 from typing import Callable
 
 import numpy as np
@@ -104,12 +103,12 @@ class MonteCarloIntegrator:
             warnings.warn('The function f is not callable, please provide a new one.')
 
     def generate_points(self, n: int = 20):
-        """
-        Function to generate the random points.
+        """Draw n uniform points in the rectangle.
 
         Parameters
         ----------
-        n: int
+        n : int
+            Number of Monte Carlo samples.
         """
 
         self.n = n

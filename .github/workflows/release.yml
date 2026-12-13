@@ -1,0 +1,48 @@
+# Pushing a tag such as v2027.1.0 builds the package, checks it,
+# and publishes it to TestPyPI with Trusted Publishing: no password or token is stored anywhere.
+#
+# One-time setup on https://test.pypi.org (Account settings > Publishing > Add a pending publisher):
+#   owner = <your GitHub user>, repository = <this repo>, workflow = release.yml, environment = testpypi
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0            # the version number is read from the git tag
+      - uses: astral-sh/setup-uv@v7
+      - name: Run the tests one last time
+        run: uv run --locked pytest
+      - name: Build the sdist and wheel
+        run: uv build
+      - name: Check the package metadata
+        run: uvx twine check dist/*
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist
+          path: dist/
+
+  publish-testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+    permissions:
+      id-token: write               # this is what Trusted Publishing uses instead of a password
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/

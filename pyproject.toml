@@ -1,3 +1,64 @@
 [build-system]
-requires = ["setuptools==67.7.2", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tscvki-montecarlo"
+dynamic = ["version"]          # taken from the git tag, e.g. v2027.1.0 -> 2027.1.0
+description = "Monte Carlo integration in 2D: the test bench of the TSC GitHub lecture (VKI)."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "Lorenzo Schena" },
+  { name = "Francisco Torres Herrador" },
+  { name = "Miguel A. Mendez" },
+]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Documentation = "https://lorenzoschena.github.io/tsc-github/"
+Source = "https://github.com/lorenzoschena/tsc-github"
+
+[dependency-groups]
+# Installed by `uv sync` (dev) or `pip install --group test` (pip >= 25.1)
+test = ["pytest>=8"]
+docs = ["sphinx>=7", "sphinx-rtd-theme>=2"]
+dev = [{ include-group = "test" }, { include-group = "docs" }, "ruff"]
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.hatch.version.raw-options]
+local_scheme = "no-local-version"   # TestPyPI refuses versions like 1.0+g1234abc
+
+[tool.hatch.build.targets.wheel]
+packages = ["montecarlo"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github", "/docs", "/paper"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]   # syntax errors, undefined names, unused imports

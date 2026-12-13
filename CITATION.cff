@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "tscvki-montecarlo: a minimal Monte Carlo integrator for teaching reproducible research software"
+type: software
+authors:
+  - family-names: Schena
+    given-names: Lorenzo
+    affiliation: von Karman Institute for Fluid Dynamics
+  - family-names: Torres Herrador
+    given-names: Francisco
+    affiliation: von Karman Institute for Fluid Dynamics
+  - family-names: Mendez
+    given-names: Miguel A.
+    affiliation: von Karman Institute for Fluid Dynamics
+repository-code: "https://github.com/lorenzoschena/tsc-github"
+url: "https://lorenzoschena.github.io/tsc-github/"
+license: BSD-3-Clause
+keywords:
+  - Monte Carlo integration
+  - teaching
+  - reproducibility

@@ -1,0 +1,28 @@
+# Compiles paper/paper.md (+ paper.bib) into a JOSS-style PDF whenever the paper changes.
+# Download it from the run summary, under "Artifacts".
+name: Paper draft
+
+on:
+  push:
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  pull_request:
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the draft PDF
+        uses: openjournals/openjournals-draft-action@master
+        with:
+          journal: joss
+          paper-path: paper/paper.md
+      - uses: actions/upload-artifact@v5
+        with:
+          name: paper
+          path: paper/paper.pdf
