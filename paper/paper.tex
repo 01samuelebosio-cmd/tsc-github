@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+
+\title{\texttt{tscvki-montecarlo}\\
+  A minimal Monte Carlo integrator for teaching reproducible research software}
+\author{Lorenzo Schena, Francisco Torres Herrador, and Miguel A. Mendez\\
+  von Karman Institute for Fluid Dynamics, Belgium}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+\texttt{tscvki-montecarlo} estimates two-dimensional integrals over regions
+defined implicitly by a level-set function $g(x,y) \geq 0$. It draws $n$ uniform
+samples in a bounding rectangle $R$, keeps the fraction $q$ that falls inside
+the region $\Omega$, and estimates
+\[
+  \int_\Omega f\,\mathrm{d}A \approx q\,A(R)\,\bar{f},
+\]
+where $\bar{f}$ is the mean of $f$ over the accepted samples \cite{metropolis1949}.
+
+\section*{Statement of need}
+
+Students in the \emph{Tools for Scientific Computing} course at the von Karman
+Institute use the package to practise version control, code review, automated
+testing, and documentation \cite{wilson2017}. The small integrator lets students
+follow a change from a local edit to a reviewed contribution.
+
+\section*{Acknowledgements}
+
+We thank the students of the Research Master programme who contributed through
+pull requests.
+
+\bibliographystyle{plain}
+\bibliography{paper}
+
+\end{document}

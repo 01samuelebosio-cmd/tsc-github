@@ -1,12 +1,9 @@
-# Compiles paper/paper.md (+ paper.bib) into a JOSS-style PDF whenever the paper changes.
-# Download it from the run summary, under "Artifacts".
+# Builds the LaTeX draft on main. Download the PDF from the run's Artifacts.
 name: Paper draft
 
 on:
   push:
-    paths: ["paper/**", ".github/workflows/paper.yml"]
-  pull_request:
-    paths: ["paper/**", ".github/workflows/paper.yml"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Build the draft PDF
-        uses: openjournals/openjournals-draft-action@master
+      - name: Compile the LaTeX paper
+        uses: xu-cheng/latex-action@v4
         with:
-          journal: joss
-          paper-path: paper/paper.md
+          working_directory: paper
+          root_file: paper.tex
+          args: -pdf -outdir=build -halt-on-error -interaction=nonstopmode
       - uses: actions/upload-artifact@v5
         with:
           name: paper
-          path: paper/paper.pdf
+          path: paper/build/paper.pdf
+          if-no-files-found: error
