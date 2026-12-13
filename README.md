@@ -3,7 +3,7 @@
 [![CI](https://github.com/lorenzoschena/tsc-github/actions/workflows/ci.yml/badge.svg)](https://github.com/lorenzoschena/tsc-github/actions/workflows/ci.yml)
 [![Docs](https://github.com/lorenzoschena/tsc-github/actions/workflows/docs.yml/badge.svg)](https://lorenzoschena.github.io/tsc-github/)
 
-Course repository for Tools for Scientific Computing (TSC 7–8),
+Course repository for Tools for Scientific Computing (TSC 9–10),
 von Karman Institute for Fluid Dynamics, 2026–27.
 
 We use a small Monte Carlo integrator to practise documenting research code,

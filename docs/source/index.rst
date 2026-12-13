@@ -1,7 +1,7 @@
 GitHub for reproducible research
 ================================
 
-Course materials for Tools for Scientific Computing (TSC 7–8) at the
+Course materials for Tools for Scientific Computing (TSC 9–10) at the
 von Karman Institute for Fluid Dynamics. We use a small Monte Carlo integrator
 to practise environments, documentation, issues, pull requests, and automation.
 
