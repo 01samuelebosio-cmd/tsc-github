@@ -173,6 +173,7 @@ specific repository (*Trusted Publishing*).
 Exercise 8 — Contribute upstream: the Hall of Fame (10 min)
 ------------------------------------------------------------
 
-In class, **fork** the course repository and add your name under TSC 2026/2027
-in the :doc:`hall_of_fame` with a pull request to upstream ``main``. The checks will run,
+In class, **fork** the course repository. Name the fork ``tsc-github-fork`` so your
+template copy and fork can coexist. Add your name under TSC 2026/2027 in the
+:doc:`hall_of_fame` with a pull request to upstream ``main``. The checks will run,
 we will review it, and after the merge your name appears on the course website.
