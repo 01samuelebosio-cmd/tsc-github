@@ -83,6 +83,8 @@ target/
 
 # Environments and build outputs
 .venv/
+.venv-testpypi/
+requirements.txt
 docs/_build/
 paper/paper.pdf
 paper/jats/

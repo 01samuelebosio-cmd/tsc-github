@@ -9,9 +9,9 @@ dependency. With `uv <https://docs.astral.sh/uv/>`_ installed:
 
 .. code-block:: bash
 
-    git clone https://github.com/lorenzoschena/montecarlo.git
-    cd montecarlo
-    uv sync              # creates .venv/ with exactly the locked versions
+    git clone https://github.com/lorenzoschena/tsc-github.git
+    cd tsc-github
+    uv sync --locked     # installs the locked versions for your platform and Python
     uv run pytest        # runs the tests inside that environment
 
 The classic way: venv + pip
@@ -31,8 +31,9 @@ To reproduce the locked versions with pip, export them first:
 
 .. code-block:: bash
 
-    uv export --format requirements-txt --no-hashes > requirements.txt
+    uv export --locked --no-emit-project -o requirements.txt
     python -m pip install -r requirements.txt
+    python -m pip install --no-deps -e .
 
 From TestPyPI
 -------------

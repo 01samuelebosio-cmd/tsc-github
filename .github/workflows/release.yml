@@ -36,7 +36,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/tscvki-montecarlo
     permissions:
       id-token: write               # this is what Trusted Publishing uses instead of a password
     steps:

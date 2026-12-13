@@ -27,8 +27,8 @@ classifiers = [
 ]
 
 [project.urls]
-Documentation = "https://lorenzoschena.github.io/montecarlo/"
-Source = "https://github.com/lorenzoschena/montecarlo"
+Documentation = "https://lorenzoschena.github.io/tsc-github/"
+Source = "https://github.com/lorenzoschena/tsc-github"
 
 [dependency-groups]
 # Installed by `uv sync` (dev) or `pip install --group test` (pip >= 25.1)

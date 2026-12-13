@@ -1,7 +1,7 @@
 # TSC GitHub: a reproducible research repository
 
-[![CI](https://github.com/lorenzoschena/montecarlo/actions/workflows/ci.yml/badge.svg)](https://github.com/lorenzoschena/montecarlo/actions/workflows/ci.yml)
-[![Docs](https://github.com/lorenzoschena/montecarlo/actions/workflows/docs.yml/badge.svg)](https://lorenzoschena.github.io/montecarlo/)
+[![CI](https://github.com/lorenzoschena/tsc-github/actions/workflows/ci.yml/badge.svg)](https://github.com/lorenzoschena/tsc-github/actions/workflows/ci.yml)
+[![Docs](https://github.com/lorenzoschena/tsc-github/actions/workflows/docs.yml/badge.svg)](https://lorenzoschena.github.io/tsc-github/)
 
 Course repository of the GitHub lecture of *Tools for Scientific Computing* (TSC 7–8),
 von Karman Institute for Fluid Dynamics, 2026–27.
@@ -25,9 +25,9 @@ The point is the workflow around it, which you can copy into your own research c
 ## Quick start
 
 ```bash
-git clone https://github.com/lorenzoschena/montecarlo.git
-cd montecarlo
-uv sync            # exact environment from uv.lock
+git clone https://github.com/lorenzoschena/tsc-github.git
+cd tsc-github
+uv sync --locked   # locked versions for your platform and Python
 uv run pytest      # run the tests
 ```
 
@@ -35,9 +35,9 @@ Without uv: `python -m venv .venv && source .venv/bin/activate && pip install -e
 
 ## The lecture exercises
 
-They are on the documentation website: **[Tutorial](https://lorenzoschena.github.io/montecarlo/tutorial.html)**.
+They are on the documentation website: **[Tutorial](https://lorenzoschena.github.io/tsc-github/tutorial.html)**.
 
 ## Contributors
 
 Lorenzo Schena, Francisco Torres Herrador, Miguel A. Mendez, and the RM students in the
-[Hall of Fame](https://lorenzoschena.github.io/montecarlo/hall_of_fame.html).
+[Hall of Fame](https://lorenzoschena.github.io/tsc-github/hall_of_fame.html).

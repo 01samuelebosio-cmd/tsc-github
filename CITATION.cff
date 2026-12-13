@@ -12,8 +12,8 @@ authors:
   - family-names: Mendez
     given-names: Miguel A.
     affiliation: von Karman Institute for Fluid Dynamics
-repository-code: "https://github.com/lorenzoschena/montecarlo"
-url: "https://lorenzoschena.github.io/montecarlo/"
+repository-code: "https://github.com/lorenzoschena/tsc-github"
+url: "https://lorenzoschena.github.io/tsc-github/"
 license: BSD-3-Clause
 keywords:
   - Monte Carlo integration
