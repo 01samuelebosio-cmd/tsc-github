@@ -5,6 +5,8 @@ Course materials for Tools for Scientific Computing (TSC 7–8) at the
 von Karman Institute for Fluid Dynamics. We use a small Monte Carlo integrator
 to practise environments, documentation, issues, pull requests, and automation.
 
+See the :ref:`past student contributors <past-contributors>` in the Hall of Fame.
+
 .. toctree::
    :maxdepth: 1
    :caption: In class
